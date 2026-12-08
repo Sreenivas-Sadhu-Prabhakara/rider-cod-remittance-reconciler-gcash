@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Rider COD remittance reconciler for GCash, Maya and cash · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for small delivery fleets and reseller shops in the Philippines: riders record cash, GCash, Maya or QR Ph payments with a proof photo and the customer's delivery code; the shop sees cash on hand per rider and a shortfall alert.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Rider COD remittance reconciler (GCash / Maya)">
+<meta property="og:description" content="End-of-day COD remittance sheets for riders, and a shop dashboard that shows who is still holding the shop's money.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">COD remittance</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Logistics · Philippines</div>
+      <h1>Rider COD remittance reconciler for cash, GCash and Maya</h1>
+      <p class="lede">Your riders come back with a pocket of cash, a phone full of GCash and Maya screenshots, and a story. This app turns each rider&rsquo;s day into a remittance sheet, and shows the shop exactly how much cash each rider is still holding &mdash; with an alert when the count comes up short.</p>
+      <div class="who">
+        <span class="pill">Small delivery fleets, hyperlocal couriers and reseller shops in Metro Manila and Cebu</span>
+        <span class="pill reg">BSP e-money &amp; QR Ph references</span>
+        <span class="pill reg">BIR invoice / OR no. capture</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>One app with two tabs. The <strong>Rider</strong> tab is the rider&rsquo;s bag: scan or type each waybill as it is loaded, and at the door record how the customer paid &mdash; <strong>cash, GCash, Maya or another QR Ph app</strong> &mdash; with the amount, the wallet reference number from the customer&rsquo;s receipt screen, the delivery code the customer reads out, an optional invoice or OR number, and a proof-of-delivery photo. The app will not save a delivery without the photo, or a wallet payment without a reference.</p>
+        <p>At the end of the day the app builds the <strong>remittance sheet</strong>: cash to hand over, e-wallet totals by wallet, every delivered, failed and still-in-the-bag parcel. One tap copies it as readable text plus a short code, which the rider sends to the shop in any chat app.</p>
+        <p>The <strong>Shop</strong> tab is the dashboard. The shop dispatches each parcel to a rider and the app makes a <strong>six-digit delivery code</strong> for the customer &mdash; the shop sends it, the rider never sees it. When a rider&rsquo;s sheet is pasted in, the app checks every parcel against what was dispatched and shows, per rider, <strong>cash on hand</strong>, e-wallet payments still to find in the shop&rsquo;s own GCash / Maya history, and a <strong>shortfall alert</strong> when the counted cash is short or a wallet payment is not there.</p>
+
+        <h2>Worked example</h2>
+        <p>Jun leaves with six parcels. By evening his sheet says:</p>
+<pre><code>COD remittance — Jun — 8 Dec 2026
+Delivered 4 · Failed 1 · Still with rider 1
+CASH TO HAND OVER: ₱549
+GCash (to shop account): ₱1,200
+Maya (to shop account): ₱300
+
+JT001: Cash ₱450
+JT002: GCash ₱1,200 ref 9000111122223
+JT003: Maya ₱300 ref MAYA12345678
+JT004: Cash ₱99
+JT005: FAILED Customer not home
+JT006: still with rider
+
+CODREMIT1:eyJ2IjoxLCJyaWRlciI6Ikp1b…:3f0c9a21</code></pre>
+        <p>The shop pastes it in. Jun hands over <strong>₱500</strong>; the shop records the count &rarr; <strong>₱49 short</strong>, and the rider turns red. The shop finds the GCash ₱1,200 in its history and marks it found, but cannot find the Maya ₱300 and marks it not found. Jun now <strong>owes ₱349</strong>: ₱49 of cash still on hand plus the ₱300 that never arrived. If tomorrow he hands over ₱49 extra, the signed running total clears him.</p>
+        <p>Separately, the shop sees: JT006 is still with Jun; if JT001&rsquo;s code had not matched the one sent to the customer, or he had collected less than the dispatched COD, or the same GCash reference had appeared on two parcels, each would be listed under &ldquo;Needs a look&rdquo;.</p>
+
+        <h2>The rules it implements</h2>
+        <ul>
+          <li><strong>Bangko Sentral ng Pilipinas Circular No. 649 (2009), e-money issuance &mdash; GCash and Maya are e-money wallets.</strong> Treats a wallet payment as money in the shop&rsquo;s wallet account, not the rider&rsquo;s pocket: it is kept out of cash on hand, and the rider must record the transaction reference so the shop can find it.</li>
+          <li><strong>BSP Circular No. 1055 (2019), the national QR code standard (QR Ph).</strong> A separate &ldquo;Other QR Ph&rdquo; method for payments scanned from a bank or other wallet app, reconciled the same way.</li>
+          <li><strong>Republic Act No. 11976 (Ease of Paying Taxes Act) &mdash; the invoice became the primary sales document in place of the official receipt.</strong> An optional &ldquo;Invoice / OR no.&rdquo; field per delivery, carried onto the sheet. The app records the number; it never issues or numbers a receipt.</li>
+        </ul>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/rider-cod-remittance-reconciler-gcash.git
+cd rider-cod-remittance-reconciler-gcash
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # every reconciliation rule
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on each phone, plus the proof photos in the app&rsquo;s own folder on the rider&rsquo;s phone. No account, no server, no sync, no analytics, and no internet permission. Sheets move between phones only when a person copies and pastes them.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Scan-in at loading</h3><p>A Bluetooth or USB barcode scanner types the waybill straight into the focused field; typing works too.</p></div>
+        <div class="feat"><h3>Proof at the door</h3><p>Photo, the customer&rsquo;s delivery code, and the wallet reference &mdash; save stays off until the proof is there.</p></div>
+        <div class="feat"><h3>Cash vs e-wallet, kept apart</h3><p>Cash is the rider&rsquo;s to hand over; GCash, Maya and QR Ph are the shop&rsquo;s to find. Never added together.</p></div>
+        <div class="feat"><h3>One-tap sheet</h3><p>Readable text plus a checked code, pasted into any chat app. Re-send later the same day and the shop keeps only the newest.</p></div>
+        <div class="feat"><h3>Cash on hand per rider</h3><p>Reported minus counted, across every day, with a signed running shortfall.</p></div>
+        <div class="feat"><h3>Shortfall alert</h3><p>When counted cash is short beyond your tolerance, or a wallet payment cannot be found.</p></div>
+        <div class="feat"><h3>Delivery codes</h3><p>Made by the shop, sent to the customer, checked at import. The rider cannot know them in advance.</p></div>
+        <div class="feat"><h3>Leak checks</h3><p>Under-collected COD, a reused wallet reference, a parcel left off the sheet, delivered by the wrong rider, or never dispatched.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not connected to GCash, Maya, any bank or any courier</strong>. It does not verify a payment: the shop marks each wallet reference found or not found after looking in its own transaction history. It sends no SMS: the shop sends the delivery code to the customer itself.</p>
+        <p>There is <strong>no camera barcode scanner</strong> built in &mdash; waybills come in through a keyboard-style barcode scanner or by typing. Each delivery takes <strong>one payment method</strong>; a split cash-plus-GCash payment has to be recorded as the larger part and noted. Photos stay on the rider&rsquo;s phone; the shop sees only that one was taken.</p>
+        <p>The sheet code carries a checksum that catches a code damaged in a chat app; it is <strong>not a signature</strong>. The anti-fraud control is the delivery code, which only the shop and the customer know. There is <strong>no cloud backup</strong>: if a phone is lost, its book goes with it.</p>
+        <p>It is a reconciliation aid, not an accounting package or tax tool. It does not issue invoices or receipts, compute VAT or withholding, or advise on BSP or BIR compliance &mdash; check current rules with your accountant.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
